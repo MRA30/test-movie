@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Movies Collection</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="panel list-panel">
+      <div class="panel-header">
+        <div>
+          <h1>Movies Collection</h1>
+          <p>Search, add, edit, and delete your movie collection.</p>
+        </div>
+        <button id="newMovieButton" class="primary-button" type="button">+ New</button>
+      </div>
+
+      <label class="search-label" for="searchInput">Search by title</label>
+      <input id="searchInput" class="search-input" type="search" placeholder="Search by title..." autocomplete="off" />
+
+      <div id="moviesList" class="movie-list"></div>
+    </section>
+
+    <section class="panel form-panel">
+      <div class="panel-header compact">
+        <div>
+          <h2 id="formTitle">Create movie</h2>
+          <p id="formSubtitle">Fill out the form and save to add a movie.</p>
+        </div>
+        <div class="actions">
+          <button id="deleteButton" class="danger-button hidden" type="button">Delete</button>
+          <button id="saveButton" class="primary-button" type="button">Save</button>
+        </div>
+      </div>
+
+      <div id="messageBox" class="message hidden" role="alert"></div>
+
+      <form id="movieForm" class="movie-form">
+        <input type="hidden" id="movieId" />
+
+        <label>
+          <span>Title</span>
+          <input id="titleInput" type="text" required maxlength="120" />
+        </label>
+
+        <label>
+          <span>Director</span>
+          <input id="directorInput" type="text" required maxlength="120" />
+        </label>
+
+        <label>
+          <span>Summary</span>
+          <textarea id="summaryInput" rows="5" maxlength="100" placeholder="Up to 100 characters"></textarea>
+        </label>
+
+        <div>
+          <span class="section-label">Genres</span>
+          <div id="genreOptions" class="genre-grid"></div>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
